@@ -1,4 +1,3 @@
-// src/store/booksSlice.js
 import { createSlice, nanoid } from '@reduxjs/toolkit'
 import initialBooks from '../data/books'
 
@@ -16,7 +15,10 @@ const persisted = (() => {
   }
 })()
 
-const initialState = { list: persisted || initialBooks }
+const initialState = { 
+  list: persisted || initialBooks,
+  lastUpdated: Date.now() // Track when the store was last modified
+}
 
 const booksSlice = createSlice({
   name: 'books',
@@ -24,8 +26,10 @@ const booksSlice = createSlice({
   reducers: {
     addBook: {
       reducer(state, action) {
+        // action.payload now contains the id and timestamp from prepare
         state.list.unshift(action.payload)
-        // persist to localStorage whenever we change list
+        state.lastUpdated = Date.now()
+        
         try {
           localStorage.setItem('books', JSON.stringify(state.list))
         } catch (err) {
@@ -33,12 +37,19 @@ const booksSlice = createSlice({
         }
       },
       prepare(book) {
-        return { payload: { id: nanoid(), ...book } }
+        // Adding a timestamp ensures we can track when books were added
+        return { 
+          payload: { 
+            id: nanoid(), 
+            createdAt: new Date().toISOString(),
+            ...book 
+          } 
+        }
       }
     },
-    // optional: remove or edit actions could also persist (example removeBook)
     removeBook(state, action) {
       state.list = state.list.filter(b => b.id !== action.payload)
+      state.lastUpdated = Date.now()
       try {
         localStorage.setItem('books', JSON.stringify(state.list))
       } catch (err) {
