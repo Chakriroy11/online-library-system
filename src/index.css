@@ -1,83 +1,78 @@
-/* Header (light background, black links) */
+/* --- GLOBAL THEME OVERRIDE --- */
+:root {
+  --bg-main: #f4f7fa; /* Soft slate gray */
+  --text-dark: #1e293b;
+  --accent-primary: #4f46e5;
+}
+
+body {
+  background-color: var(--bg-main) !important;
+  /* Adding a subtle mesh gradient for depth */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.03) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(236, 72, 153, 0.03) 0px, transparent 50%) !important;
+  color: var(--text-dark);
+}
+
+/* Header Refinement */
 .header-light {
-  background: #ffffff;
-  border-bottom: 1px solid rgba(11,20,40,0.04);
+  background: rgba(255, 255, 255, 0.85) !important;
+  backdrop-filter: blur(12px); /* Modern frosted glass effect */
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05) !important;
 }
-.header-light .brand-name { color: #0b1221; }
+
 .header-light .header-link {
-  color: #0b1221;
-  padding: 10px 14px;
-  border-radius: 10px;
-  transition: background 140ms ease, transform 140ms ease, color 140ms;
-  font-weight: 600;
+  color: #475569 !important;
+  font-weight: 500;
 }
-.header-light .header-link:hover { background: rgba(11,20,40,0.04); color: #000; transform: translateY(-2px); }
+
+.header-light .header-link:hover { 
+  background: rgba(79, 70, 229, 0.08); 
+  color: var(--accent-primary) !important;
+}
+
 .header-light .active-link {
-  background: rgba(11,20,40,0.06);
-  box-shadow: 0 8px 24px rgba(2,6,23,0.06);
+  background: var(--accent-primary) !important;
+  color: white !important;
 }
 
-/* Add button in header */
-.header-light .add-btn {
-  background: #0b1221;
-  color: #fff;
-  border-radius: 10px;
-  padding: 6px 12px;
-  text-decoration: none;
+/* Hero Section Differentiation */
+.hero-title { 
+  font-size: 2.5rem; 
+  background: linear-gradient(to right, #1e293b, #4f46e5);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 900; 
 }
-.header-light .add-btn:hover { opacity: 0.95; transform: translateY(-2px); }
-
-/* Hero right box (Top Categories) */
-.home-hero { background: transparent; padding: 1.75rem; }
-.hero-left { max-width: 760px; }
-.hero-title { font-size: 2.25rem; color: #071133; font-weight: 800; }
-.hero-sub { color: #4b5563; }
 
 .hero-right .hero-top-box {
-  background: linear-gradient(180deg, rgba(255,255,255,0.98), #fff);
-  border: 1px solid rgba(11,20,40,0.04);
-  border-radius: 12px;
-  min-width: 220px;
+  background: #ffffff !important;
+  border: none !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05) !important;
+  border-radius: 20px !important;
 }
-.hero-list-title { font-weight: 700; color: #0b1221; margin-bottom: 8px; }
-.hero-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
-.hero-list-link {
-  color: #0b1221;
-  text-decoration: none;
-  padding: 8px 10px;
-  border-radius: 8px;
-  font-weight: 600;
-}
-.hero-list-link:hover { background: rgba(11,20,40,0.04); transform: translateX(4px); }
 
-/* Make the "View all" button in hero stand out */
-.btn-outline-muted {
-  background: transparent;
-  border: 1px solid rgba(11,20,40,0.06);
-  color: #374151;
-  padding: .35rem .7rem;
-  border-radius: 8px;
-}
-.btn-outline-muted:hover { background: rgba(11,20,40,0.03); }
-
-/* Category chips */
+/* Category Chips - Making them "Pops" of color */
 .category-chip {
-  display:inline-block;
-  padding:8px 12px;
-  border-radius:999px;
-  background: linear-gradient(90deg, rgba(124,58,237,0.06), rgba(37,99,235,0.04));
-  color:#0b1221;
-  border: 1px solid rgba(11,20,40,0.03);
-  text-decoration:none;
-  font-weight:600;
-  transition: transform 140ms, box-shadow 140ms;
+  background: white !important;
+  border: 1px solid rgba(79, 70, 229, 0.1) !important;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  color: #6366f1 !important;
 }
-.category-chip:hover { transform: translateY(-4px); box-shadow: 0 14px 40px rgba(11,20,40,0.06); }
 
-/* small screens adjustments */
-@media (max-width: 767px) {
-  .hero-right { width: 100%; text-align:left; }
-  .hero-top-box { width: 100%; }
-  .hero-title { font-size: 1.65rem; }
-  .header-light .brand-logo { font-size: 1.05rem; }
+.category-chip:hover { 
+  background: #6366f1 !important;
+  color: white !important;
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* --- REUSABLE UTILITIES --- */
+.card {
+    border: none !important;
+    border-radius: 16px !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card:hover {
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important;
 }
