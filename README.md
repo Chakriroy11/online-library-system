@@ -1,164 +1,52 @@
+# 📚 Online Library Management System
 
-# **Online Library — React Assignment (Internshala)**
+This project is a high-performance Online Library application built using **Vite + React**, developed as part of the Internshala React Assignment. 
 
-This project is a complete Online Library application built using **Vite + React**, as required in the assignment.
-Styling is done using **Bootstrap (CDN)** and separate custom CSS files for each component.
-State management is handled using **Redux Toolkit**.
-
+It features dynamic routing, real-time search, and global state management, all wrapped in a modern, responsive user interface.
 
 ---
 
-## **Features Implemented**
+## 🛠️ Technical Stack
+
+* **Frontend Library:** React 18 (Vite)
+* **State Management:** Redux Toolkit
+* **Routing:** React Router DOM v6
+* **Styling:** Bootstrap 5 (CDN) & Custom CSS Modules
+* **Persistence:** LocalStorage API
+
+---
+
+## 🌟 Key Features
 
 ### **1. Home Page**
+* Dynamic "Time-of-day" welcome messaging.
+* Categorized browsing chips generated from current inventory.
+* "Popular Picks" showcase section.
 
-* Displays major book categories dynamically.
-* Shows a list of popular books.
-* Fully responsive modern UI.
+### **2. Advanced Book Discovery**
+* **Dynamic Filtering:** Filter books by genre/category via URL parameters (`/books/:category`).
+* **Live Search:** Filter books by title or author instantly without page reloads.
 
-### **2. Browse Books Page**
+### **3. Book Inventory Management**
+* **Add Book Form:** A fully validated form with Redux integration.
+* **State Integrity:** Implements `unshift` logic to ensure newly added books appear at the top of the collection.
 
-* Displays all books stored in Redux.
-* Search functionality (search by title or author).
-* Category filter using dynamic route: `/books/:category`.
-* Clean grid layout.
-* Includes a button to navigate to the Add Book page.
+### **4. Interactive Book Details**
+* Comprehensive view of book metadata including ratings, descriptions, and cover art.
+* Dynamic navigation with "Back to Browse" functionality.
 
-### **3. Book Details Page**
-
-* Route: `/book/:id`.
-* Shows book title, author, category, rating, description, and image.
-* Modern UI with badges and star rating.
-* Provides a Back to Browse button.
-
-### **4. Add Book Page**
-
-* Includes form fields:
-
-  * Title
-  * Author
-  * Category
-  * Rating (0–5)
-  * Description
-  * Image URL (optional)
-* Form validation for all required fields.
-* After successful submit:
-
-  * Book is added into Redux state.
-  * A success notification is shown.
-  * Automatic redirect to the Browse Books page.
-
-### **5. Not Found Page (404)**
-
-* Shown for any invalid URL.
-* Displays an error message and a link to return to the Books page.
-
-### **6. Redux Toolkit**
-
-* Stores and manages the entire book list.
-* New books are added using a reducer.
-* Contains 15 initial books as required.
-
-### **7. Styling**
-
-* Bootstrap included via **CDN link** in `index.html`.
-* Additional custom CSS files for:
-
-  * Header
-  * Home
-  * BookCard
-  * BrowseBooks
-  * AddBook
-  * BookDetails
-  * Notification
-  * Global styles
+### **5. Robust Error Handling**
+* Custom **404 Page** that captures and displays the invalid URL entered by the user.
+* Header-less layout for 404 views to focus user attention on recovery navigation.
 
 ---
 
-## **Folder Structure**
+## 🚀 Getting Started
 
-```
-src/
-│
-├── components/
-│   ├── Header.jsx
-│   ├── BookCard.jsx
-│   ├── Notification.jsx
-│   └── OptimizedImage.jsx
-│
-├── pages/
-│   ├── Home.jsx
-│   ├── BrowseBooks.jsx
-│   ├── BookDetails.jsx
-│   ├── AddBook.jsx
-│   └── NotFound.jsx
-│
-├── store/
-│   ├── index.js
-│   └── booksSlice.js
-│
-├── styles/
-│   ├── Header.css
-│   ├── Home.css
-│   ├── BookCard.css
-│   ├── BrowseBooks.css
-│   ├── BookDetails.css
-│   ├── AddBook.css
-│   ├── Notification.css
-│   └── globals.css
-│
-├── assets/
-│   └── placeholder-book.jpg
-│
-├── App.jsx
-├── main.jsx
-└── initialBooks.js
-```
+### **Prerequisites**
+* Node.js (v16.0.0 or higher)
+* npm or yarn
 
----
-
-## **How to Run the Project**
-
-### **1. Install dependencies**
-
-```
+### **1. Installation**
+```bash
 npm install
-```
-
-### **2. Start development server**
-
-```
-npm run dev
-```
-
-### **3. Build for production**
-
-```
-npm run build
-```
-
-### **4. Preview production build**
-
-```
-npm run preview
-```
-
----
-
-## **Assignment Requirements Completed**
-
-* React Router used
-* Dynamic routes implemented
-* Redux Toolkit used for state management
-* Add Book form with validation
-* Book browsing, searching, and filtering
-* Book details page
-* Bootstrap CDN included
-* Separate component files
-* Separate CSS files
-* Responsive layout
-* Not Found page
-* No extra libraries added
-* Clean and simple Vite config
-
-
